@@ -100,3 +100,9 @@ flowchart TD
 ---
 
 all derivations, proofs, handwritten notes, and verification implementations are maintained in their respective directories.
+
+---
+
+## license
+
+this repository is licensed under the [mit license](./LICENSE).
