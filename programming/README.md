@@ -12,8 +12,10 @@ foundations, memory architecture, object-oriented design, and systems engineerin
 
 1. **[01-variables-data-types-operators](./cpp/01-variables-data-types-operators/)**: fundamental types, byte layouts, type casting, arithmetic, standard i/o streams, and iomanip formatting.
 2. **[02-conditions](./cpp/02-conditions/)**: relational operators, boolean logic, short-circuit evaluation, if-else chains, and switch-case jump tables.
-3. **[03-loops](./cpp/03-loops/)**: `while`, `do-while`, `for` loops, state trace tables, loop counters, break/continue flow control, and nested loops.
-4. **[04-strings](./cpp/04-strings/)**: `char` primitives, `std::string` container, memory indexing, iteration patterns, and `getline` stream reading.
+3. **[03-loops](./cpp/03-loops/)**: `while`, `do-while`, `for` loops, state trace tables, loop counters, break/continue flow control, nested loops, and pattern generation.
+4. **[04-strings](./cpp/04-strings/)**: `char` primitives, `std::string` container, memory indexing, iteration patterns, `getline` stream reading, and palindrome verification.
+5. **[05-functions](./cpp/05-functions/)**: user-defined functions, parameters and arguments, value-returning vs `void` functions, `bool` predicates, and function composition.
+6. **[06-arrays](./cpp/06-arrays/)**: contiguous fixed-size arrays, 0-based indexing, loop traversal, passing arrays to functions, duplicate filtering, and multi-output array parameters.
 
 ---
 
@@ -98,8 +100,8 @@ foundations, memory architecture, object-oriented design, and systems engineerin
 - [x] operators
 - [x] conditions
 - [x] loops
-- [ ] functions
-- [ ] arrays
+- [x] functions
+- [x] arrays
 - [x] strings
 - [ ] pointers
 - [ ] references
