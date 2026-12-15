@@ -95,6 +95,67 @@ int main() {
         }
         candidate++;
     }
+    std::cout << "\n";
+
+    // 8. tuition doubling at 7% annual growth
+    std::cout << "--- 8. tuition doubling ---\n";
+    double tuition = 1000.0;
+    int years = 0;
+    while (tuition < 2000.0) {
+        tuition *= 1.07;
+        years++;
+    }
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "tuition doubles in " << years << " years ($" << tuition << ")\n\n";
+
+    // 9. reverse an integer
+    std::cout << "--- 9. reverse integer ---\n";
+    int orig = 12345;
+    int temp = orig;
+    int rev = 0;
+    while (temp > 0) {
+        rev = rev * 10 + (temp % 10);
+        temp /= 10;
+    }
+    std::cout << "reverse of " << orig << " is " << rev << "\n\n";
+
+    // 10. nested loops: pairs where a^2 + b^2 == 25
+    std::cout << "--- 10. nested loops (a^2 + b^2 = 25) ---\n";
+    for (int a = 0; a <= 10; a++) {
+        for (int b = 0; b <= 10; b++) {
+            if (a * a + b * b == 25) {
+                std::cout << "(" << a << "," << b << ") ";
+            }
+        }
+    }
+    std::cout << "\n\n";
+
+    // 11. nested loops: triangle patterns a, b, c, d
+    std::cout << "--- 11. triangle patterns (n=5) ---\n";
+    const int rows = 5;
+    const char ch = '/';
+    std::cout << "pattern a:\n";
+    for (int r = 1; r <= rows; r++) {
+        for (int c = 1; c <= r; c++) std::cout << ch;
+        std::cout << "\n";
+    }
+    std::cout << "pattern b:\n";
+    for (int r = 1; r <= rows; r++) {
+        for (int c = 1; c <= rows - r + 1; c++) std::cout << ch;
+        std::cout << "\n";
+    }
+    std::cout << "pattern c:\n";
+    for (int r = 1; r <= rows; r++) {
+        for (int s = 1; s <= rows - r; s++) std::cout << ' ';
+        for (int c = 1; c <= r; c++) std::cout << ch;
+        std::cout << "\n";
+    }
+    std::cout << "pattern d:\n";
+    for (int r = 1; r <= rows; r++) {
+        for (int s = 1; s <= r - 1; s++) std::cout << ' ';
+        for (int c = 1; c <= rows - r + 1; c++) std::cout << ch;
+        std::cout << "\n";
+    }
 
     return 0;
 }

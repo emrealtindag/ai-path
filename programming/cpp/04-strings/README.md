@@ -152,6 +152,54 @@ int main() {
 
 ---
 
+## problem: palindrome string check
+
+a palindrome reads the same forwards and backwards (like `"aba"`, `"kayak"`, `"radar"`). put one index `low` at the start (`0`) and another index `high` at the end (`phrase.length() - 1`). move them toward the middle step by step: `low++`, `high--`. if any pair doesn't match, it is not a palindrome and we can `break`.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string phrase;
+    cout << "is it a palindrome? = " << endl;
+    getline(cin, phrase);
+
+    int low = 0;
+    int high = phrase.length() - 1;
+    bool isPalindrome = true;
+
+    while (low < high) {
+        if (phrase[low] != phrase[high]) {
+            isPalindrome = false;
+            break;
+        }
+        low++;
+        high--;
+    }
+
+    if (isPalindrome)
+        cout << phrase << " is a palindrome word" << endl;
+    else
+        cout << phrase << " is not a palindrome word" << endl;
+
+    return 0;
+}
+```
+
+trace for `"aba"`:
+
+```text
+index:      0   1   2
+character:  a   b   a
+
+low = 0, high = 2 -> phrase[0] == phrase[2] ('a' == 'a')
+low = 1, high = 1 -> low < high is false, loop ends -> palindrome
+```
+
+---
+
 ## common mistakes
 
 - `'hello'` is wrong. single quotes are only for one character. text goes in double quotes: `"hello"`.

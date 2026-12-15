@@ -38,7 +38,25 @@ int main() {
     std::string greeting = "hello";
     greeting += " world";
     std::cout << "--- 5. string concatenation ---\n";
-    std::cout << "concatenated string: " << greeting << "\n";
+    std::cout << "concatenated string: " << greeting << "\n\n";
+
+    // 6. two-index palindrome check
+    std::cout << "--- 6. palindrome check ---\n";
+    std::string words[3] = {"aba", "radar", "emre"};
+    for (const std::string& phrase : words) {
+        int low = 0;
+        int high = static_cast<int>(phrase.length()) - 1;
+        bool is_palindrome = true;
+        while (low < high) {
+            if (phrase[low] != phrase[high]) {
+                is_palindrome = false;
+                break;
+            }
+            low++;
+            high--;
+        }
+        std::cout << phrase << " -> " << (is_palindrome ? "palindrome" : "not palindrome") << "\n";
+    }
 
     return 0;
 }

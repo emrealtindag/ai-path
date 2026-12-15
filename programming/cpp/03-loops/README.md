@@ -722,3 +722,274 @@ how it works:
 - `counter % 10 == 0` is true at the 10th, 20th, 30th... prime, so a new line starts after every 10 numbers.
 - inside the loop it has to be `number % i`, not `number % 2`. with `% 2` it checks the same thing on every pass and only tests if the number is even.
 - why `number / 2` is enough: a number can't be divided by anything bigger than its half, except itself. for example 24 / 2 = 12, and 24 has no divisor between 12 and 24. so checking up to `number / 2` gives the same answer as checking up to `number - 1` with about half the work.
+
+---
+
+## more loop problems
+
+### problem 21: timed subtraction quiz
+
+asks 5 random subtraction questions and measures how many seconds the quiz took using `time_t` and `difftime`. if `number1 < number2`, swaps them with a `temp` variable so the answer is never negative.
+
+```cpp
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <string>
+using namespace std;
+
+int main() {
+    const int NUMBER_OF_QUESTIONS = 5;
+    int correctCount = 0;
+    int i = 0;
+
+    time_t startTime = time(0); // saves the starting time
+    srand(time(0));
+
+    while (i < NUMBER_OF_QUESTIONS) {
+        int number1 = rand() % 10;
+        int number2 = rand() % 10;
+
+        if (number1 < number2) { // swap so we don't get negative answers
+            int temp = number1;
+            number1 = number2;
+            number2 = temp;
+        }
+
+        cout << "what is " << number1 << " - " << number2 << " ? " << endl;
+        int answer;
+        cin >> answer;
+
+        if (number1 - number2 == answer) {
+            cout << "you are correct" << endl;
+            correctCount++;
+        } else {
+            cout << "your answer is wrong! " << number1 << " - " << number2
+                 << " = " << (number1 - number2) << endl;
+        }
+        i++;
+    }
+
+    time_t endTime = time(0);
+    double testTime = difftime(endTime, startTime);
+
+    cout << "number of correct answers is " << correctCount << endl;
+    cout << "test time is " << testTime << " seconds" << endl;
+    return 0;
+}
+```
+
+### problem 22: tuition doubling
+
+tuition starts at 1000 dollars and grows by 7% every year (`tuition * 1.07`). how many years until it reaches at least 2000?
+
+```cpp
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    double tuition = 1000; // year 0
+    int year = 0;
+
+    while (tuition < 2000) {
+        tuition = tuition * 1.07;
+        year++;
+    }
+
+    cout << "tuition will be doubled in " << year << " years" << endl;
+    cout << fixed << setprecision(2);
+    cout << "tuition will be " << tuition << " dollars" << endl;
+    return 0;
+}
+```
+
+### problem 23: reverse an integer
+
+peels off the last digit with `% 10`, pushes it onto `reverse` (`reverse * 10 + remainder`), and drops the last digit from `temp` with `/ 10`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int number;
+    do {
+        cout << "enter a positive number" << endl;
+        cin >> number;
+    } while (number < 0);
+
+    int reverse = 0;
+    int remainder;
+    int temp = number;
+
+    while (temp > 0) {
+        remainder = temp % 10;
+        reverse = reverse * 10 + remainder;
+        temp = temp / 10;
+    }
+
+    cout << "reverse of " << number << " is " << reverse << endl;
+    return 0;
+}
+```
+
+trace for `123`:
+
+```text
+pass 1: remainder = 3, reverse = 3,   temp = 12
+pass 2: remainder = 2, reverse = 32,  temp = 1
+pass 3: remainder = 1, reverse = 321, temp = 0 -> loop ends
+```
+
+---
+
+## nested for loops
+
+a loop inside another loop. for each single step of the outer loop, the inner loop runs all the way from start to finish.
+
+### tracing nested loops
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int x = 3; x <= 4; x++) {
+        for (int y = 10; y <= 11; y++) {
+            cout << "(" << x << "," << y << ")" << "\t";
+        }
+        cout << endl;
+    }
+    return 0;
+}
+```
+
+output:
+
+```text
+(3,10)  (3,11)
+(4,10)  (4,11)
+```
+
+- outer `x = 3`: inner runs for `y = 10` then `y = 11`, then prints a new line.
+- outer `x = 4`: inner runs for `y = 10` then `y = 11`, then prints a new line.
+
+### problem 24: pairs where a^2 + b^2 = 25
+
+tests every pair `(a, b)` with `0 <= a <= 10` and `0 <= b <= 10`:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int a = 0; a <= 10; a++) {
+        for (int b = 0; b <= 10; b++) {
+            if (a * a + b * b == 25) {
+                cout << "(" << a << "," << b << ")" << endl;
+            }
+        }
+    }
+    return 0;
+}
+```
+
+output: `(0,5)`, `(3,4)`, `(4,3)`, `(5,0)`.
+
+### problem 25: 9x9 multiplication table grid
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "\t";
+    for (int i = 1; i <= 9; i++) {
+        cout << i << "\t";
+    }
+    cout << endl;
+
+    for (int i = 1; i <= 9; i++) {
+        cout << i << "|";
+        for (int j = 1; j <= 9; j++) {
+            cout << "\t" << i * j;
+        }
+        cout << endl;
+    }
+    return 0;
+}
+```
+
+### problem 26: triangle patterns (a, b, c, d)
+
+given a character `ch` (for example `'/'`) and a row count `n` (for example `5`), print four triangle patterns using nested loops:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    char ch;
+    int n;
+    cout << "enter your character: ";
+    cin >> ch;
+    cout << "how many rows: ";
+    cin >> n;
+
+    // pattern a: left-aligned growing triangle
+    cout << "\nPattern A" << endl;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            cout << ch;
+        }
+        cout << endl;
+    }
+
+    // pattern b: left-aligned shrinking triangle
+    cout << "\nPattern B" << endl;
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n - i + 1; j++) {
+            cout << ch;
+        }
+        cout << endl;
+    }
+
+    // pattern c: right-aligned growing triangle (spaces first, then characters)
+    cout << "\nPattern C" << endl;
+    for (int i = 1; i <= n; i++) {
+        for (int k = 1; k <= n - i; k++) {
+            cout << " ";
+        }
+        for (int j = 1; j <= i; j++) {
+            cout << ch;
+        }
+        cout << endl;
+    }
+
+    // pattern d: right-aligned shrinking triangle
+    cout << "\nPattern D" << endl;
+    for (int i = 1; i <= n; i++) {
+        for (int k = 1; k <= i - 1; k++) {
+            cout << " ";
+        }
+        for (int j = 1; j <= n - i + 1; j++) {
+            cout << ch;
+        }
+        cout << endl;
+    }
+
+    return 0;
+}
+```
+
+output for `ch = '/'`, `n = 5`:
+
+```text
+Pattern A    Pattern B    Pattern C    Pattern D
+/            /////            /        /////
+//           ////            //         ////
+///          ///            ///          ///
+////         //            ////           //
+/////        /            /////            /
+```
