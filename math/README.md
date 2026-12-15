@@ -7,7 +7,7 @@ engineering curriculum, mathematical proofs, derivations, and curated resources 
 ## handwritten modules & implementations
 
 - **[linear algebra](./linear-algebra/)** — matrix proofs, eigenvalues/eigenvectors, matrix exponential, special hermitian/unitary matrices, 3d vector geometry, vector spaces, linear transformations, and orthogonality/least squares.
-- **[calculus](./calculus/)** — 3d euclidean vector geometry, dot/cross products, projections, and multivariable foundations.
+- **[calculus](./calculus/)** — 3d vector geometry, functions & transcendentals, limits & continuity (ivt), differentiation rules (implicit & logarithmic), curve sketching & l'hopital's rule, riemann sums, fundamental theorem of calculus, u-substitution, areas between curves, and disk volumes of revolution.
 
 ---
 
@@ -89,7 +89,7 @@ engineering curriculum, mathematical proofs, derivations, and curated resources 
 
 - [x] limits and continuity
 - [x] differentiation
-- [ ] integration
+- [x] integration
 - [ ] partial derivatives
 - [ ] multivariable calculus
 - [x] chain rule
@@ -100,8 +100,8 @@ engineering curriculum, mathematical proofs, derivations, and curated resources 
 - [ ] vector calculus
 - [ ] multiple integrals
 - [ ] taylor series
-- [ ] differential calculus
-- [ ] integral calculus
+- [x] differential calculus
+- [x] integral calculus
 
 **advanced connections:**
 
