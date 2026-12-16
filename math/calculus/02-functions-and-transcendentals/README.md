@@ -2,7 +2,9 @@
 
 study notes, algebraic identities, and computational verifications for functions, domain and range, piecewise definitions, trigonometric identities, small-angle bounds, inverse functions, and exponential/logarithmic functions
 
-[runnable script: src/functions_and_transcendentals.py](./src/functions_and_transcendentals.py)
+[runnable script: src/functions_and_transcendentals.py](./src/functions_and_transcendentals.py) | [plot script: src/plot_functions.py](./src/plot_functions.py)
+
+![special trig inequality and euler limit](./assets/trig_and_euler_limit.png)
 
 ---
 
