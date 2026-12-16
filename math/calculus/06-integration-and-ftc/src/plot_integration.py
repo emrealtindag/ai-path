@@ -47,3 +47,32 @@ out = ASSETS / "riemann_and_signed_area.png"
 plt.savefig(out, bbox_inches="tight")
 plt.close()
 print("Saved:", out)
+
+# Second figure: Max-Min Inequality bound & FTC area accumulation
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.6), dpi=180)
+
+xb = np.linspace(0, 1, 300)
+yb = np.sqrt(1 + np.cos(xb))
+ax1.plot(xb, yb, color="#1f77b4", lw=2.3, label=r"$f(x) = \sqrt{1 + \cos x}$")
+ax1.fill_between(xb, 0, yb, color="#1f77b4", alpha=0.22, label=r"$\int_0^1 f(x)\,dx \approx 1.356$")
+ax1.axhline(np.sqrt(2), color="#d62728", ls="--", lw=1.8, label=r"upper bound $\max f = \sqrt{2} \approx 1.414$")
+ax1.fill_between(xb, yb, np.sqrt(2), color="#d62728", alpha=0.08)
+ax1.set_ylim(0, 1.65)
+ax1.set_title("Max-Min Integral Inequality on [0, 1]")
+ax1.set_xlabel("x")
+ax1.set_ylabel("y")
+ax1.legend(loc="lower left", fontsize=8.5)
+
+xf = np.linspace(0, 2.5, 300)
+ax2.plot(xf, np.cos(xf**2) * 2 * xf, color="#9467bd", lw=2.2, label=r"$F'(x) = 2x\cos(x^2)$")
+ax2.axhline(0, color="black", lw=0.7)
+ax2.set_title(r"FTC Part 1 + Chain Rule: $\frac{d}{dx}\int_1^{x^2} \cos t\,dt$")
+ax2.set_xlabel("x")
+ax2.set_ylabel("F'(x)")
+ax2.legend(loc="upper left")
+
+plt.tight_layout()
+out2 = ASSETS / "ftc_and_maxmin_bound.png"
+plt.savefig(out2, bbox_inches="tight")
+plt.close()
+print("Saved:", out2)
