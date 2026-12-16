@@ -2,7 +2,9 @@
 
 derivations and verifications for absolute/local extrema, mean value theorem, first and second derivative tests, concavity, inflection points, complete curve sketching, and l'hopital's rule for indeterminate forms
 
-[runnable script: src/applications_of_derivatives.py](./src/applications_of_derivatives.py)
+[runnable script: src/applications_of_derivatives.py](./src/applications_of_derivatives.py) | [plot script: src/plot_applications.py](./src/plot_applications.py)
+
+![curve sketching examples](./assets/curve_sketching_gallery.png)
 
 ---
 
