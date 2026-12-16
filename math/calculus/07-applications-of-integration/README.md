@@ -2,7 +2,9 @@
 
 derivations and numerical verifications for trigonometric-identity integrals, even/odd symmetry on symmetric intervals, areas between curves (in $x$ and $y$), and volumes of revolution via cross-sections and the disk method
 
-[runnable script: src/applications_of_integration.py](./src/applications_of_integration.py)
+[runnable script: src/applications_of_integration.py](./src/applications_of_integration.py) | [plot script: src/plot_applications_int.py](./src/plot_applications_int.py)
+
+![area between curves and disk method 3d solid](./assets/areas_and_disk_volumes.png)
 
 ---
 
