@@ -2,7 +2,9 @@
 
 derivations, algebraic limit evaluations, continuity criteria, intermediate value theorem (ivt) existence proofs, and horizontal/vertical asymptote analysis
 
-[runnable script: src/limits_and_continuity.py](./src/limits_and_continuity.py)
+[runnable script: src/limits_and_continuity.py](./src/limits_and_continuity.py) | [plot script: src/plot_limits.py](./src/plot_limits.py)
+
+![ivt root and asymptotes](./assets/ivt_and_asymptotes.png)
 
 ---
 
