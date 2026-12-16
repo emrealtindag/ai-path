@@ -2,7 +2,9 @@
 
 derivations and numerical verifications for antiderivatives, riemann sum limits, definite integral rules, the fundamental theorem of calculus (parts 1 & 2), signed vs total area, and integration by substitution
 
-[runnable script: src/integration_and_ftc.py](./src/integration_and_ftc.py)
+[runnable script: src/integration_and_ftc.py](./src/integration_and_ftc.py) | [plot script: src/plot_integration.py](./src/plot_integration.py)
+
+![riemann sums and signed vs total area](./assets/riemann_and_signed_area.png)
 
 ---
 
