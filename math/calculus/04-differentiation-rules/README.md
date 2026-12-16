@@ -2,7 +2,9 @@
 
 derivations and computational verifications for the power rule proof, product/quotient/chain rules, trigonometric derivatives, implicit differentiation, inverse function derivatives, and logarithmic differentiation
 
-[runnable script: src/differentiation_rules.py](./src/differentiation_rules.py)
+[runnable script: src/differentiation_rules.py](./src/differentiation_rules.py) | [plot script: src/plot_differentiation.py](./src/plot_differentiation.py)
+
+![implicit differentiation and x^x derivative](./assets/implicit_and_log_diff.png)
 
 ---
 
