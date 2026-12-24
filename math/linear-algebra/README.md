@@ -12,3 +12,4 @@ study notes mathematical proofs and vector theory for robotics and state estimat
 - **[06-vector-spaces/](./06-vector-spaces)** — vector spaces, subspaces, linear independence, span, basis, dimension, and coordinate vector transformations
 - **[07-linear-transformations/](./07-linear-transformations)** — linear transformation axioms, standard transformation matrices, kernel (null space), range (column space), rank, nullity, and the rank-nullity theorem
 - **[08-orthogonality-and-least-squares/](./08-orthogonality-and-least-squares)** — orthogonal vectors, orthogonal and orthonormal bases, orthogonal complements, gram-schmidt orthogonalization, qr factorization, orthogonal matrices, and least squares curve fitting
+- **[09-lu-and-svd/](./09-lu-and-svd)** — lu decomposition (doolittle and partial pivoting $PA = LU$), triangular linear solvers, singular value decomposition ($A = U \Sigma V^T$), geometric rotate-stretch-rotate intuition, and outer-product expansion
