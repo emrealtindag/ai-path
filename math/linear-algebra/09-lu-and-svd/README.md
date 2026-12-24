@@ -110,7 +110,7 @@ outer-product sum == A: True
 
 where lu decomposition and svd run directly inside perception, state estimation, and autonomous flight stacks:
 
-- **point cloud registration (icp / kabsch algorithm)**: aligning two 3d lidar or depth-camera point clouds computes the optimal rigid rotation $R \in SO(3)$ via svd of the cross-covariance matrix $H = U \Sigma V^T$, setting $R = V \operatorname{diag}(1, 1, \det(V U^T)) U^T$.
+- **point cloud registration (icp / kabsch algorithm)**: aligning two 3d lidar or depth-camera point clouds computes the optimal rigid rotation $R \in SO(3)$ via svd of the cross-covariance matrix $H = U \Sigma V^T$, setting $R = V \mathrm{diag}(1, 1, \det(V U^T)) U^T$.
 - **two-view 3d vision (essential & fundamental matrix)**: the eight-point algorithm solves a homogeneous linear system $A f = 0$ by taking the last right singular vector of $A$, then enforces the rank-2 constraint by zeroing out the smallest singular value $\sigma_3$ via svd.
 - **re-orthogonalizing drone rotation matrices**: projecting a drifted $3 \times 3$ attitude matrix $R$ back onto $SO(3)$ in the nearest frobenius sense reduces to $R_{\text{clean}} = U V^T$ from its svd.
 - **fast repeated linear solves in control and ekf**: factoring a fixed system matrix once with $P A = L U$ lets real-time loops solve $A x = b_k$ for many right-hand sides in $O(n^2)$ instead of $O(n^3)$.

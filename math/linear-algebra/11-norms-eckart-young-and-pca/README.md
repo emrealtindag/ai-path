@@ -8,14 +8,14 @@ handwritten notes, geometric intuition, and from-scratch numerical verifications
 
 ## eckart-young theorem and matrix norms
 
-for any matrix $A = U \Sigma V^T$, truncating the svd to its top $k$ singular values produces the closest rank-$k$ matrix $A_k$ in spectral ($L_2$), frobenius, and nuclear norms:
+for any matrix $A = U \Sigma V^T$, truncating the svd to its top $k$ singular values produces the closest rank $k$ matrix $A_k$ in spectral ($L_2$), frobenius, and nuclear norms:
 
 $$
-A_k = \sum_{i=1}^{k} \sigma_i u_i v_i^T, \qquad \|A - B\| \ge \|A - A_k\| \quad \forall\,\operatorname{rank}(B) \le k
+A_k = \sum_{i=1}^{k} \sigma_i u_i v_i^T, \qquad \lVert A - B \rVert \ge \lVert A - A_k \rVert \quad \forall\,\mathrm{rank}(B) \le k
 $$
 
 $$
-\|A\|_2 = \sigma_1 = \max_{x \ne 0} \frac{\|Ax\|_2}{\|x\|_2}, \qquad \|A\|_F = \sqrt{\sum_{i,j} |a_{ij}|^2} = \sqrt{\sum_i \sigma_i^2}, \qquad \|A\|_* = \sum_i \sigma_i
+\lVert A \rVert_2 = \sigma_1 = \max_{x \ne 0} \frac{\lVert A x \rVert_2}{\lVert x \rVert_2}, \qquad \lVert A \rVert_F = \sqrt{\sum_{i,j} |a_{ij}|^2} = \sqrt{\sum_i \sigma_i^2}, \qquad \lVert A \rVert_* = \sum_i \sigma_i
 $$
 
 ![eckart-young and matrix norms notes](./assets/page-01.png)
@@ -24,18 +24,18 @@ $$
 
 ## vector norms, spd ellipsoids and regularization
 
-unit balls $\|v\| = 1$ reveal why **$L_2$ regularization (ridge)** shrinks coefficients smoothly along a circle/sphere, while **$L_1$ regularization (lasso)** hits diamond corners on the axes to produce sparse solutions:
+unit balls $\lVert v \rVert = 1$ reveal why **$L_2$ regularization (ridge)** shrinks coefficients smoothly along a circle/sphere, while **$L_1$ regularization (lasso)** hits diamond corners on the axes to produce sparse solutions:
 
 $$
-\|v\|_p = \left(\sum_i |v_i|^p\right)^{1/p}, \qquad \|v\|_S = \sqrt{v^T S v} \;\; (S \succ 0)
-$$
-
-$$
-\text{ridge ($L_2$): } \min_x \|Ax - b\|_2^2 + \lambda \|x\|_2^2 \implies \hat{x} = (A^T A + \lambda I)^{-1} A^T b
+\lVert v \rVert_p = \left(\sum_i |v_i|^p\right)^{1/p}, \qquad \lVert v \rVert_S = \sqrt{v^T S v} \;\; (S \succ 0)
 $$
 
 $$
-\text{lasso ($L_1$): } \min_x \|Ax - b\|_2^2 + \lambda \|x\|_1
+\text{ridge } (L_2):\quad \min_x \lVert A x - b \rVert_2^2 + \lambda \lVert x \rVert_2^2 \implies \hat{x} = (A^T A + \lambda I)^{-1} A^T b
+$$
+
+$$
+\text{lasso } (L_1):\quad \min_x \lVert A x - b \rVert_2^2 + \lambda \lVert x \rVert_1
 $$
 
 ![unit norm balls and pca projection](./assets/norms_and_pca.png)
@@ -46,7 +46,7 @@ $$
 
 ## four ways to solve least squares and pca
 
-comparing normal equations ($A^T A \hat{x} = A^T b$), qr ($R\hat{x} = Q^T b$), svd pseudoinverse ($\hat{x} = V \Sigma^+ U^T b$), and gradient descent — followed by full pca from scratch (mean centering $\tilde{X} = X - \mu$, covariance $C = \frac{1}{n}\tilde{X}^T\tilde{X}$, eigendecomposition, SVD equivalence $\lambda_i = \sigma_i^2 / n$, and top-$k$ projection $Z = \tilde{X} V_k$).
+comparing normal equations ($A^T A \hat{x} = A^T b$), qr ($R\hat{x} = Q^T b$), svd pseudoinverse ($\hat{x} = V \Sigma^+ U^T b$), and gradient descent — followed by full pca from scratch (mean centering $\tilde{X} = X - \mu$, covariance $C = \frac{1}{n}\tilde{X}^T\tilde{X}$, eigendecomposition, svd equivalence $\lambda_i = \sigma_i^2 / n$, and top $k$ projection $Z = \tilde{X} V_k$).
 
 ![least squares methods and pca notes](./assets/page-03.png)
 
@@ -85,5 +85,5 @@ svd connection (sigma^2 / n == lambda) verified: True
 ## real-world and robotics applications
 
 - **3d lidar surface normal estimation**: running pca on local point-cloud neighborhoods extracts the plane normal directly from the eigenvector of the smallest eigenvalue $\lambda_3$.
-- **mahalanobis distance in ekf/slam**: the spd weighted norm $\|r\|_S = \sqrt{r^T S^{-1} r}$ is the exact innovation gating test used in kalman filters and slam to reject outlier measurements.
+- **mahalanobis distance in ekf/slam**: the spd weighted norm $\lVert r \rVert_S = \sqrt{r^T S^{-1} r}$ is the exact innovation gating test used in kalman filters and slam to reject outlier measurements.
 - **regularized least squares in control & ml**: adding $\lambda I$ (damped least squares / levenberg-marquardt / ridge) keeps near-singular jacobians invertible during inverse kinematics and nonlinear slam optimization.
