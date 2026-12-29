@@ -40,13 +40,18 @@ engineering curriculum, mathematical representations, geometric algorithms, simu
 - [ ] rigid body transformations
 - [ ] se(3)
 - [ ] so(3)
+- [ ] lie algebra ($\mathfrak{so}(3), \mathfrak{se}(3)$), skew-symmetric $[\omega]_\times$, and $\exp/\log$ maps
 - [ ] coordinate frame transformations
+- [ ] uav & robotics coordinate conventions (ned, enu, frd, flu, camera frame)
 
 **resources:**
 
 - **video lectures:**
-  1. **3blue1brown – visualizing quaternions & 3d rotation:** [youtube video](https://www.youtube.com/watch?v=d4EgbgTm0Bg) & [interactive site](https://eater.net/quaternions) — clear visual explanation of 3d rotations and avoiding gimbal lock with quaternions
-  2. **cyrill stachniss – 3d coordinate transformations & homogeneous coordinates:** [youtube lecture video](https://www.youtube.com/watch?v=PvEl63t-opM) — coordinate frame transformation matrices ($se(3), so(3)$) in robotics and 3d vision
+  1. **3blue1brown – quaternions & 3d rotation:** [short intro (6 min)](https://www.youtube.com/watch?v=zjMuIxRvygQ), [visualizing quaternions (30 min)](https://www.youtube.com/watch?v=d4EgbgTm0Bg) & [interactive site](https://eater.net/quaternions) — clear visual explanation of 3d rotations and avoiding gimbal lock with quaternions
+  2. **cyrill stachniss – online training: basics for robotics & pcv:** [youtube playlist](https://www.youtube.com/playlist?list=PLgnQpQtFTOGQ7eZU0tzmyjSV5w5lt28p8) — 3d coordinates, rotation representations, homogeneous coordinates, probability primer, and nonlinear least squares
+  3. **modern robotics (northwestern univ.) – chapter 3: rigid-body motions:** [youtube playlist](https://www.youtube.com/playlist?list=PLggLP4f-rq01NLHOh2vVPPJZ0rxkbVFNc) — concise lectures on $\mathfrak{so}(3)/\mathfrak{se}(3)$, skew-symmetric $[\omega]_\times$, and exponential/logarithmic coordinates (`3.2.3` & `3.3.3`)
+  4. **joan solà – lie theory for the roboticist:** [youtube lectures](https://www.youtube.com/results?search_query=Joan+Sola+Lie+theory+for+the+roboticist) — companion video lectures to *micro lie theory* covering $\oplus/\ominus$ perturbations for ekf and slam
+  5. **px4 & ros 2 coordinate frames (enu, ned, flu, frd):** [youtube walkthrough](https://www.youtube.com/results?search_query=How+PX4+and+ROS+2+See+the+World+ENU+NED+FLU+FRD) — axis conventions and transformations between autopilots (ned/frd) and ros 2 (enu/flu)
 - **books, papers & repositories:**
   1. **a micro lie theory for state estimation in robotics (joan solà et al.):** [arxiv:1812.01537 (free pdf)](https://arxiv.org/pdf/1812.01537.pdf) — practical guide to 3d manifold jacobians for writing slam and kalman filters
   2. **lie groups for 2d and 3d transformations (ethan eade):** [ethaneade.com/lie.pdf](https://ethaneade.com/lie.pdf) — handy formula cheat sheet when implementing 3d geometry in c++
